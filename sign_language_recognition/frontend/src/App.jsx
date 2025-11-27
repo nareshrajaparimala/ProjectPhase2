@@ -4,6 +4,9 @@ import "./App.css";
 import CapturePage from "./pages/CapturePage";
 import TrainPage from "./pages/TrainPage";
 import PredictPage from "./pages/PredictPage";
+import CameraCaptureePage from "./pages/CameraCaptureePage";
+import CameraTrainPage from "./pages/CameraTrainPage";
+import CameraPredictPage from "./pages/CameraPredictPage";
 
 function App() {
   const [currentPage, setCurrentPage] = useState("home");
@@ -35,7 +38,7 @@ function App() {
     <div className="app">
       <header className="app-header">
         <h1>🤖 Sign Language Recognition System</h1>
-        <p className="subtitle">Real-time gesture recognition with Arduino + ML</p>
+        <p className="subtitle">Camera-based gesture recognition with CNN+LSTM</p>
       </header>
 
       <nav className="navbar">
@@ -46,22 +49,28 @@ function App() {
           Home
         </button>
         <button
+          className={`nav-btn ${currentPage === "camera-capture" ? "active" : ""}`}
+          onClick={() => setCurrentPage("camera-capture")}
+        >
+          📹 Camera Capture
+        </button>
+        <button
+          className={`nav-btn ${currentPage === "camera-train" ? "active" : ""}`}
+          onClick={() => setCurrentPage("camera-train")}
+        >
+          ⚙️ Train CNN+LSTM
+        </button>
+        <button
+          className={`nav-btn ${currentPage === "camera-predict" ? "active" : ""}`}
+          onClick={() => setCurrentPage("camera-predict")}
+        >
+          🎯 Live Predict
+        </button>
+        <button
           className={`nav-btn ${currentPage === "capture" ? "active" : ""}`}
           onClick={() => setCurrentPage("capture")}
         >
-          📹 Capture
-        </button>
-        <button
-          className={`nav-btn ${currentPage === "train" ? "active" : ""}`}
-          onClick={() => setCurrentPage("train")}
-        >
-          ⚙️ Train
-        </button>
-        <button
-          className={`nav-btn ${currentPage === "predict" ? "active" : ""}`}
-          onClick={() => setCurrentPage("predict")}
-        >
-          🎯 Predict
+          📊 Arduino (Old)
         </button>
       </nav>
 
@@ -82,13 +91,16 @@ function App() {
 
       <main className="app-content">
         {currentPage === "home" && <HomePage status={status} speak={speak} />}
+        {currentPage === "camera-capture" && <CameraCaptureePage speak={speak} />}
+        {currentPage === "camera-train" && <CameraTrainPage speak={speak} />}
+        {currentPage === "camera-predict" && <CameraPredictPage speak={speak} />}
         {currentPage === "capture" && <CapturePage speak={speak} />}
         {currentPage === "train" && <TrainPage speak={speak} />}
         {currentPage === "predict" && <PredictPage speak={speak} />}
       </main>
 
       <footer className="app-footer">
-        <p>© 2025 Sign Language Recognition | Powered by Raspberry Pi + Arduino</p>
+        <p>© 2025 Camera Sign Language Recognition | Powered by MediaPipe + TensorFlow</p>
       </footer>
     </div>
   );
@@ -100,16 +112,16 @@ function HomePage({ status, speak }) {
       <h2>Welcome to Sign Language Recognition</h2>
       <div className="info-grid">
         <div className="info-card">
-          <h3>📍 Step 1: Capture</h3>
-          <p>Collect 30 frames of sensor data for each gesture.</p>
+          <h3>📹 Step 1: Camera Capture</h3>
+          <p>Record hand and face gestures using your camera with 30-frame sequences.</p>
         </div>
         <div className="info-card">
-          <h3>⚙️ Step 2: Train</h3>
-          <p>Train a KNN model on your collected gesture samples.</p>
+          <h3>🧠 Step 2: Train CNN+LSTM</h3>
+          <p>Train a deep learning model on your captured gesture sequences.</p>
         </div>
         <div className="info-card">
-          <h3>🎯 Step 3: Predict</h3>
-          <p>Run real-time predictions on new gestures.</p>
+          <h3>🎯 Step 3: Live Predict</h3>
+          <p>Real-time gesture recognition with text-to-speech output.</p>
         </div>
       </div>
 
@@ -118,10 +130,10 @@ function HomePage({ status, speak }) {
           <h3>System Status</h3>
           <ul>
             <li>
-              Serial Port: {status.serial_connected ? "✅ Connected" : "❌ Disconnected"}
+              Camera: {status.camera_connected ? "✅ Connected" : "❌ Disconnected"}
             </li>
             <li>
-              Model: {status.model_trained ? "✅ Trained" : "⚠️ Not Trained"}
+              CNN+LSTM Model: {status.model_trained ? "✅ Trained" : "⚠️ Not Trained"}
             </li>
             <li>Gestures Trained: {status.gestures?.length || 0}</li>
             <li>Dataset: {status.dataset_path}</li>
