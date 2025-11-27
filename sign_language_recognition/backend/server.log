@@ -1,0 +1,5 @@
+nohup: ignoring input
+[Server] Proxying to Python API at http://127.0.0.1:5050
+[Server] Running on http://0.0.0.0:3001
+✓ Express server listening on http://0.0.0.0:3001
+[Proxy] GET /api/capture-frame -> http://127.0.0.1:5050/capture-frame

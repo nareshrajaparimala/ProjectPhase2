@@ -1,0 +1,5 @@
+[Startup] WARNING: numpy not available — numeric features and model endpoints will be disabled until numpy is installed
+Traceback (most recent call last):
+  File "/home/naresh/test/api_server.py", line 23, in <module>
+    from fastapi import FastAPI, HTTPException
+ModuleNotFoundError: No module named 'fastapi'
